@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "DevOps Job Tracker",
+  "version": "1.0",
+  "description": "Send job applications directly to AWS DynamoDB via API Gateway",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*/*"
+  ]
+}

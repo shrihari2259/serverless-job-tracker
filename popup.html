@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: Arial, sans-serif; width: 300px; padding: 10px; }
+    label { font-size: 12px; font-weight: bold; margin-top: 10px; display: block; }
+    input { width: 100%; padding: 5px; margin-top: 5px; box-sizing: border-box; }
+    button { margin-top: 15px; width: 100%; padding: 8px; background: #FF9900; color: white; border: none; font-weight: bold; cursor: pointer; }
+    button:hover { background: #e08800; }
+    #status { margin-top: 10px; font-size: 12px; text-align: center; color: green; }
+  </style>
+</head>
+<body>
+  <h3>Track Application</h3>
+  <label>Company</label>
+  <input type="text" id="company" />
+  
+  <label>Role</label>
+  <input type="text" id="role" />
+  
+  <label>Job URL</label>
+  <input type="text" id="url" />
+
+  <button id="submitBtn">Send to AWS API Gateway</button>
+  <div id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Job Tracker</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 0; padding: 40px; }
+        .container { max-width: 1000px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h2 { color: #333; border-bottom: 2px solid #FF9900; padding-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { text-align: left; padding: 12px; border-bottom: 1px solid #ddd; }
+        th { background-color: #f8f9fa; color: #333; }
+        tr:hover { background-color: #f1f1f1; }
+        .status { padding: 5px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; background: #d4edda; color: #155724; }
+        a { color: #007bff; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>My Cloud & DevOps Applications</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Date Applied</th>
+                <th>Company</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Link</th>
+            </tr>
+        </thead>
+        <tbody id="jobTableBody">
+            <tr><td colspan="5">Loading applications...</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<script>
+    const API_GATEWAY_URL = "https://zym75h52x7.execute-api.us-east-1.amazonaws.com/apply";
+
+    async function loadJobs() {
+        try {
+            const response = await fetch(API_GATEWAY_URL);
+            const jobs = await response.json();
+            
+            const tbody = document.getElementById('jobTableBody');
+            tbody.innerHTML = ''; 
+
+            jobs.forEach(job => {
+               
+                const dateObj = new Date(job.date_applied);
+                const formattedDate = dateObj.toLocaleDateString();
+
+                const row = `<tr>
+                    <td>${formattedDate}</td>
+                    <td><strong>${job.company}</strong></td>
+                    <td>${job.role}</td>
+                    <td><span class="status">${job.status}</span></td>
+                    <td><a href="${job.url}" target="_blank">View Posting</a></td>
+                </tr>`;
+                tbody.innerHTML += row;
+            });
+        } catch (error) {
+            document.getElementById('jobTableBody').innerHTML = '<tr><td colspan="5">Error loading data. Check console.</td></tr>';
+            console.error("Failed to fetch jobs:", error);
+        }
+    }
+
+    loadJobs();
+</script>
+
+</body>
+</html>
